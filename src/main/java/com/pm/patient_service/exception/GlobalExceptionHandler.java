@@ -25,6 +25,7 @@ public class GlobalExceptionHandler {
             EmailAlreadyExistsException ex) {
 
         log.warn("Email address already exists {}", ex.getMessage());
+		// SUGGESTED FIX (review before applying): log.warn("*** *** already exists {}", ex.getMessage())
         Map<String, String> errors = new HashMap<>();
         errors.put("message", "Email address already exists");
         return ResponseEntity.badRequest().body(errors);
